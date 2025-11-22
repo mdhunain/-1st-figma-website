@@ -1,0 +1,824 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+/*top bar start */
+
+.top-nav {
+    text-align: center;
+    text-decoration: none;
+    background-color: black;
+    color: #fff;
+    padding: 5px 0px;
+}
+
+.top-nav a {
+    color: #fff;
+}
+
+/*top bar end */
+
+/*buttom bar start */
+
+/* Base Styles (Desktop) */
+.buttom-nav {
+  display: flex;
+  align-items: center;
+  margin: 10px auto;
+  width: 90%;
+  max-width: 1200px; /* Max width added for better control */
+  gap: 50px;
+}
+
+.items ul {
+  display: flex;
+  gap: 20px;
+}
+
+.items li {
+  list-style: none;
+  /* Font size adjust kiya for better fit */
+  font-size: 16px; 
+}
+
+.search_and_icons {
+  position: relative;
+  align-items: center;
+  /* Search area ko baki space lene ke liye flexible kiya */
+  flex-grow: 1; 
+}
+
+.search input {
+  /* FIX: Width ko 500px se badal kar 100% kiya taaki woh flexible ho */
+  width: 100%; 
+  padding: 10px 30px;
+  border-radius: 10px;
+  border: 0px;
+  background-color: #F2F0F1;
+  font-size: 16px;
+}
+
+.search_icon {
+  position: absolute;
+  /* Vertical centering ke liye */
+  top: 50%; 
+  transform: translateY(-50%); 
+  left: 5px;
+  z-index: 10;
+}
+
+.icon img {
+  width: 22px;
+}
+
+.icon {
+  display: flex;
+  gap: 10px;
+  /* Icons ko shrink hone se roka */
+  flex-shrink: 0; 
+}
+
+
+/* ------------------------------------------- */
+/* 💻 MEDIA QUERY for Tablet/Small Desktop (Screens up to 1024px) */
+/* ------------------------------------------- */
+@media (max-width: 1024px) {
+  .buttom-nav {
+      gap: 15px; /* Gaps kam kiye */
+      width: 95%;
+  }
+
+  .items ul {
+      gap: 10px; /* Menu spacing kam ki */
+  }
+  
+  .search input {
+      font-size: 14px;
+  }
+}
+
+
+/* ------------------------------------------- */
+/* 📱 MEDIA QUERY for Mobile (Screens up to 768px) */
+/* ------------------------------------------- */
+@media (max-width: 768px) {
+  .buttom-nav {
+      /* Elements ko wrap kiya aur align kiya */
+      flex-wrap: wrap; 
+      justify-content: space-between;
+      padding: 10px 0;
+      align-items: flex-start;
+  }
+  
+  .logo {
+      order: 1; /* Logo left side par */
+  }
+
+  .icon {
+      order: 2; /* Icons right side par */
+  }
+
+  .items {
+      /* Menu items (links) ko mobile par chupa diya */
+      display: none; 
+      order: 4; 
+  }
+
+  .search_and_icons {
+      /* Search bar ko puri width do */
+      width: 100%;
+      order: 3;
+      margin-top: 10px; /* Logo aur icons se neeche space */
+  }
+  
+  .search input {
+      padding: 8px 30px;
+  }
+}
+/*buttom bar end */
+/* section 1 start */
+/* Base Styles for Large Screens (Default: Desktop) */
+.guvear-section {
+  background-color: #F2F0F1;
+}
+
+.section1 {
+  padding-top: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Vertically center align content */
+  margin: 0 auto;
+  width: 90%;
+  max-width: 1200px; /* Max width set for better control */
+  position: relative;
+  gap: 30px; /* Added gap for spacing between content and image */
+}
+
+.intro_content {
+  /* Adjusted margin for better flow */
+  margin: 40px 0px; 
+  flex: 1; /* Allows content to take available space */
+}
+
+.intro_content img {
+  /* Ensure the main title image scales */
+  max-width: 100%;
+  height: auto;
+}
+
+.para {
+  color: gray;
+  /* Adjusted margin */
+  margin: 30px 0px; 
+  font-size: 20px;
+}
+
+.intro_img {
+  flex: 1; /* Allows image to take available space */
+  display: flex;
+  justify-content: flex-end;
+}
+
+.intro_img img {
+  width: 100%;
+  max-width: 550px; /* Original max width maintained */
+  height: auto; /* Changed height to auto for responsiveness */
+  object-fit: cover;
+}
+
+.btn {
+  padding: 15px 70px;
+  border-radius: 5px; /* Made border radius smaller for modern look */
+  border: 0px;
+  color: white;
+  background-color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Star Icons Fix: Using relative positioning with percentages or hiding them on smaller screens */
+.stare1, .stare2 {
+  position: absolute;
+}
+/* Re-positioned relative to the intro_img */
+.stare1 {
+  right: 5%; /* Adjusted for responsive position */
+  top: 60px;
+  /* Removed image width/height definition here, assuming star image is small */
+}
+.stare2 {
+  /* Adjusted left for better positioning relative to the content area */
+  left: 45%; 
+  top: 200px;
+}
+
+
+/* ------------------------------------------- */
+/* 📱 Media Query for Tablet and Mobile (Screens up to 768px) */
+/* ------------------------------------------- */
+@media (max-width: 768px) {
+  .section1 {
+      /* Change to vertical stacking for mobile view */
+      flex-direction: column;
+      padding-top: 30px;
+      width: 95%;
+      text-align: center; /* Center content on small screens */
+  }
+
+  .intro_content {
+      margin: 20px 0;
+      order: 1; /* Content first */
+  }
+
+  .intro_img {
+      order: 2; /* Image second */
+      justify-content: center; /* Center image */
+      margin-bottom: 20px;
+  }
+
+  .intro_img img {
+      /* Image size reduced for small screens */
+      max-width: 80%; 
+      height: auto;
+  }
+  
+  .para {
+      margin: 20px auto;
+      font-size: 16px;
+      /* Line breaks (<br>) usually make mobile text look bad, so we'll let it wrap */
+  }
+
+  .btn {
+      padding: 12px 50px;
+      font-size: 14px;
+  }
+
+  /* Hide Star Icons on small screens to avoid layout issues */
+  .stare1, .stare2 {
+      display: none;
+  }
+}
+/* section 1 end */
+/* section 2 start */
+/* Base Styles for Large Screens (Default: Desktop) */
+.section2 {
+  background-color: black;
+  padding: 40px 0; /* Padding ko .section2 par rakha */
+}
+
+.junear {
+  margin: 0 auto;
+  width: 90%;
+  max-width: 1200px; /* Maximum width set kiya */
+  /* Flexbox setup for even spacing */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px; /* Items ke beech mein thodi jagah */
+}
+
+.spocer {
+  /* Har logo container ko barabar space dene ke liye */
+  flex: 1; 
+  text-align: center;
+  /* Yeh zaroori hai agar aap chahte hain ki logos shrink hon */
+  min-width: 0; 
+}
+
+.spocer img {
+  /* Logos ko container ke andar fit karne ke liye */
+  max-width: 100%;
+  height: auto;
+  /* Agar logos white/light hain to unki brightness theek karne ke liye (Optional) */
+  filter: brightness(0) invert(1); 
+  /* Agar aapke logos default mein kaale hain aur aapne unhe white karna hai */
+}
+
+
+/* ------------------------------------------- */
+/* 💻 MEDIA QUERY for Tablet (Screens up to 1024px) */
+/* ------------------------------------------- */
+@media (max-width: 1024px) {
+  .junear {
+      /* Tablet par spacing aur padding adjust kiya */
+      padding: 30px 20px;
+  }
+}
+
+
+/* ------------------------------------------- */
+/* 📱 MEDIA QUERY for Mobile (Screens up to 600px) */
+/* ------------------------------------------- */
+@media (max-width: 600px) {
+  .junear {
+      /* Mobile par logos ko wrap karne ke liye Flexbox ko wrap set kiya */
+      flex-wrap: wrap; 
+      justify-content: center; /* Logos ko center mein laya */
+      gap: 25px; /* Spacing badhaya taaki woh ek doosre se na takrayein */
+  }
+
+  .spocer {
+      /* Har logo ko barabar jagah di taaki ek line mein 2 ya 3 aasakein */
+      flex-basis: calc(50% - 25px); /* Ek line mein 2 logos (50% width) */
+      max-width: 120px; /* Maximum size set kiya taaki woh bohat bade na ho jaayein */
+  }
+  
+  .spocer img {
+      /* Logo images ko chota kiya */
+      max-height: 25px;
+  }
+}
+/* section 2 end */
+/* section 3 start */
+.section3{
+    background-color: #fff;
+    position: relative;
+    height: 700px;
+}
+.section{
+    margin: 10px auto;
+    width: 90%;
+}
+.section_heading h1{
+    text-align: center;
+    font-weight: bolder;
+    font-size: 50px;
+}
+.card img{
+    border-radius: 10px;
+    background-color: #F2F0F1;
+}
+.p-card{
+    display: flex;
+    gap: 20px;
+}
+h1{
+    margin: 30px 0px;
+}
+h3{
+    padding-top: 10px;
+    padding-left: 5px;
+    padding-bottom: 10px;
+}
+span{
+    color: gray;
+}
+h3{
+    font-size: 25px;
+}
+.view-all button{
+    padding: 12px 80px;
+    margin-top: 40px;
+    margin-bottom: 30px;
+    background-color: #fff;
+    border-radius: 10px;
+    border-color: gainsboro;
+    position: absolute;
+    top: 550px;
+    left: 580px;
+}
+/* section 3 end */ 
+/* section 4 start */ 
+.section4{
+    position: relative;
+    background-color: #fff;
+ }
+/* section 4 end */ 
+/* section 5 start */
+
+/* Base Styles */
+.section5 {
+  margin: 30px auto;
+  width: 90%;
+  max-width: 1200px;
+  background-color: #F2F0F1;
+  border-radius: 30px;
+}
+
+.section_heading {
+  text-align: center;
+}
+
+.section_heading h1 {
+  padding-top: 30px;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.img_center {
+  padding: 50px;
+}
+
+.img_cantroler {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px; /* Separator for rows */
+}
+
+.img_items {
+  /* Har image block ko barabar space do */
+  flex: 1; 
+  position: relative; /* Overlay ke liye zaroori */
+  overflow: hidden; /* Ensure rounded corners work */
+}
+
+/* Style for Images */
+.img_items img {
+  width: 100%; /* Image ko container ki puri width do */
+  height: 100%; /* Image ko container ki puri height do */
+  object-fit: cover; /* Image ko stretch kiye bina fit karo */
+  border-radius: 20px;
+  display: block;
+}
+
+/* Style Overlay for Style Name */
+.style-name-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background-color: white; /* Style tag ka background */
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 16px;
+  z-index: 10;
+}
+
+
+/* ------------------------------------------- */
+/* 📱 MEDIA QUERY for Tablet and Mobile (Screens up to 768px) */
+/* ------------------------------------------- */
+@media (max-width: 768px) {
+  .section5 {
+      width: 95%; /* Thodi zyada width di */
+      border-radius: 20px;
+  }
+
+  .img_center {
+      padding: 20px; /* Padding kam ki */
+  }
+
+  .section_heading h1 {
+      font-size: 24px;
+      padding-top: 20px;
+  }
+
+  .img_cantroler {
+      /* Mobile par images ko vertical stack (ek ke neeche ek) kiya */
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 15px;
+  }
+  
+  .img_items {
+      /* Mobile par har item puri width lega */
+      flex-basis: 100%; 
+  }
+
+  .img_items img {
+      /* Mobile par height ko fixed kar diya agar zaroori ho */
+      min-height: 200px; 
+  }
+
+  .style-name-overlay {
+      bottom: 15px;
+      left: 15px;
+      padding: 8px 15px;
+      font-size: 14px;
+  }
+}
+/* section 5 end */ 
+/* section 6 start */
+.section_6{
+    background-color: #fff;
+}
+.hadding1{
+    font-size: 40px;
+} 
+/* section 6 end */ 
+:root{
+    --bg:#ffffff;
+    --text:#0f0f0f;
+    --muted:#6b7280;
+    --card:#f8f9fb;
+    --border:#e5e7eb;
+    --accent:#0d0d0d;
+    --accent-contrast:#ffffff;
+    --chip:#111111;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, Noto Sans, "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.6;
+  }
+  .container{
+    width:min(1200px, 92vw);
+    margin-inline:auto;
+  }
+  /* Section: Testimonials */
+  section.testimonials{
+    padding:48px 0 28px;
+  }
+  .section-head{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    margin-bottom:20px;
+  }
+  .section-head h2{
+    margin:0; font-size:28px; letter-spacing:.4px;
+  }
+  .scroller{
+    display:grid;
+    grid-auto-flow:column;
+    grid-auto-columns: minmax(260px, 1fr);
+    gap:16px;
+    overflow-x:auto;
+    padding-bottom:6px;
+    scroll-snap-type:x mandatory;
+  }
+  .scroller::-webkit-scrollbar{height:8px}
+  .scroller::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:999px}
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:18px;
+    scroll-snap-align:start;
+    box-shadow:0 1px 0 rgba(0,0,0,.02);
+  }
+  .stars{color:#f5a524; font-size:18px; letter-spacing:1px}
+  .card h4{margin:8px 0 4px; font-size:15px}
+  .card p{margin:0; color:var(--muted); font-size:14px}
+  .nav-dots{display:flex; gap:6px}
+  .dot{
+    width:8px; height:8px; border-radius:999px; background:#d1d5db;
+  }
+  .dot.is-active{background:#111}
+  /* Section: Newsletter CTA */
+  .cta-wrap{padding:28px 0}
+  .cta{
+    background:#0b0b0b;
+    color:#fff;
+    border-radius:16px;
+    padding:28px;
+    display:flex; align-items:center; justify-content:space-between; gap:18px;
+    flex-wrap:wrap;
+  }
+  .cta h3{margin:0; font-size:22px; letter-spacing:.3px}
+  .cta form{
+    display:flex; gap:10px; flex:1 1 320px; justify-content:flex-end;
+  }
+  .input{
+    flex:1 1 260px;
+    background:#fff;
+    border-radius:999px;
+    display:flex; align-items:center; gap:10px;
+    padding:10px 14px;
+  }
+  .input input{
+    border:none; outline:none; width:100%; font-size:14px;
+  }
+  .btn{
+    background:var(--accent);
+    color:var(--accent-contrast);
+    border:none; border-radius:999px;
+    padding:10px 16px; font-weight:600; cursor:pointer;
+  }
+  .btn:hover{opacity:.9}
+  /* Footer */
+  footer{
+    background:#fff;
+    border-top:1px solid var(--border);
+    margin-top:10px;
+  }
+  .footer-top{
+    padding:28px 0 14px;
+    display:grid;
+    grid-template-columns: 1.2fr repeat(4, 1fr);
+    gap:18px;
+  }
+  .brand{
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .logo{
+    font-weight:800; font-size:22px; letter-spacing:.8px;
+  }
+  .socials{display:flex; gap:10px}
+  .chip{
+    background:var(--chip); color:#fff; border-radius:50%;
+    width:32px; height:32px; display:grid; place-items:center; font-size:14px;
+  }
+  .foot-col h5{margin:0 0 10px; font-size:13px; letter-spacing:.3px}
+  .foot-col ul{list-style:none; padding:0; margin:0; display:grid; gap:8px}
+  .foot-col a{color:var(--muted); text-decoration:none; font-size:14px}
+  .foot-col a:hover{color:#111}
+  .footer-bottom{
+    border-top:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:14px 0 24px;
+    color:var(--muted); font-size:13px;
+    flex-wrap:wrap;
+  }
+  .payments{display:flex; gap:8px; align-items:center}
+  .pay{
+    border:1px solid var(--border); border-radius:8px; padding:6px 10px; background:#fff;
+    display:flex; align-items:center; gap:6px; font-size:12px; color:#111; font-weight:700;
+  }
+  .cotrol{
+    margin: 0 auto;
+    width: 90%;
+  }
+  /* Responsive */
+  @media (max-width: 900px){
+    .footer-top{grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px){
+    .cta{align-items:flex-start}
+    .cta form{width:100%}
+    .footer-top{grid-template-columns:1fr}
+  }
+
+
+
+
+
+
+
+
+
+  /* Custom properties for easy color management */
+:root {
+  --primary-text: #000000;
+  --secondary-text: #737373;
+  --accent-red: #FF3333;
+  --background-light: #F2F2F2;
+  --background-white: #FFFFFF;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: var(--background-white);
+  color: var(--primary-text);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Section Title Styling */
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 40px;
+  letter-spacing: 0.05em;
+  padding-top: 40px;
+}
+
+/* Product Grid (Responsive Layout) */
+.product-grid {
+  display: grid;
+  /* Default: 2 columns on small screens */
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+/* Tablet/Medium Screens: 3 columns */
+@media (min-width: 768px) {
+  .product-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+  }
+}
+
+/* Desktop Screens: 4 columns (as per image) */
+@media (min-width: 1024px) {
+  .product-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+  }
+}
+
+/* Product Card Styling */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  /* Remove any border or shadow for a clean look like the image */
+}
+
+/* Product Image Area */
+.product-image {
+  background-color: var(--background-light); /* Light grey background */
+  padding: 20px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px; /* Ensure images have a minimum height */
+}
+
+.product-image img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  /* Adjust max height if needed to control card size */
+  max-height: 220px; 
+  object-fit: contain;
+}
+
+/* Product Details */
+.product-details {
+  padding: 5px 0;
+}
+
+.product-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-text);
+  margin-bottom: 5px;
+}
+
+/* Rating */
+.rating-info {
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.stars i {
+  color: gold;
+  font-size: 10px;
+  margin-right: 2px;
+}
+
+.rating-text {
+  font-size: 12px;
+  color: var(--secondary-text);
+  margin-left: 5px;
+}
+
+/* Price Info */
+.price-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.current-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary-text);
+}
+
+.old-price {
+  font-size: 14px;
+  color: var(--secondary-text);
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+.discount {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-red);
+}
+
+/* View All Button */
+.view-all-button {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.view-all-button button {
+  background-color: var(--background-white);
+  color: var(--primary-text);
+  border: 1px solid var(--primary-text);
+  padding: 12px 40px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 40px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.view-all-button button:hover {
+  background-color: var(--primary-text);
+  color: var(--background-white);
+}
